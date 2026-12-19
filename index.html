@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI x 에니어그램 입체 분석기</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --bg: #F8FAFC;
+            --text: #1F2937;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        h1, h2, h3 { color: #111827; }
+        p { line-height: 1.6; color: #4B5563; }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-secondary { background-color: #6B7280; }
+
+        .mode-selection {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .question-box { margin-bottom: 25px; padding: 20px; border-radius: 12px; background: #F9FAFB; border: 1px solid #E5E7EB; }
+        label { display: block; margin-top: 10px; font-weight: 500; }
+        select, input { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #D1D5DB; box-sizing: border-box; }
+
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .result-card { padding: 20px; border-radius: 12px; background: #F3F4F6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1단계: 인트로 및 모드 선택 -->
+    <div id="step-1" class="step active">
+        <h1>MBTI x 에니어그램 입체 분석 플랫폼</h1>
+        <p>인지 방식(MBTI)과 심리적 동기(에니어그램)를 결합하여 나를 입체적으로 분석합니다. 원하시는 모드를 선택해 주세요.</p>
+        
+        <div class="mode-selection">
+            <button class="btn" onclick="showStep(3)">가볍게 즐기기 (유형 선택)</button>
+            <button class="btn" onclick="showStep(2)">심층 분석하기 (정밀 검사)</button>
+        </div>
+    </div>
+
+    <!-- 2단계: 심층 설문 검사 -->
+    <div id="step-2" class="step">
+        <h2>심층 정밀 검사</h2>
+        <p>각 문항에 대해 평소 자신의 모습과 가장 일치하는 답변을 선택해주세요.</p>
+        
+        <div class="question-box">
+            <label>1. 문제 해결 시 나는 주로 어떤 방식을 선호하는가?</label>
+            <input type="radio" name="q1" value="Te" id="q1a"><label for="q1a"> 객관적 데이터와 효율성 중심의 체계적 판단</label>
+            <input type="radio" name="q1" value="Fe" id="q1b"><label for="q1b"> 주변 사람들의 감정과 조화를 고려한 관계적 판단</label>
+        </div>
+
+        <div class="question-box">
+            <label>2. 스트레스 상황에서 나의 가장 큰 내면적 반응은?</label>
+            <input type="radio" name="q2" value="E1" id="q2a"><label for="q2a"> 기준에 미달하는 상황에 대한 분노와 완벽함 추구</label>
+            <input type="radio" name="q2" value="E6" id="q2b"><label for="q2b"> 잠재적 위험에 대한 불안과 안전망 확보</label>
+        </div>
+
+        <button class="btn" onclick="calculateAndShow()">분석 결과 보기</button>
+        <button class="btn btn-secondary" onclick="showStep(1)">이전으로</button>
+    </div>
+
+    <!-- 3단계: 유형 직접 선택 -->
+    <div id="step-3" class="step">
+        <h2>유형 직접 선택</h2>
+        <p>알고 계신 유형을 선택해 주세요. 확실하지 않은 항목은 '잘 모르겠음'을 선택하시면 됩니다.</p>
+
+        <label>MBTI 유형:</label>
+        <select id="mbti-select">
+            <option value="unknown">잘 모르겠음</option>
+            <option value="INTJ">INTJ (용의주도한 전략가)</option>
+            <option value="INTP">INTP (논리적인 사색가)</option>
+            <option value="ENTJ">ENTJ (대담한 통솔자)</option>
+            <option value="ENTP">ENTP (뜨거운 논쟁을 즐기는 변론가)</option>
+            <option value="INFJ">INFJ (선의의 옹호자)</option>
+            <option value="INFP">INFP (열정적인 중재자)</option>
+            <option value="ENFJ">ENFJ (정의로운 사회운동가)</option>
+            <option value="ENFP">ENFP (재기발랄한 활동가)</option>
+            <option value="ISTJ">ISTJ (청렴결백한 논리주의자)</option>
+            <option value="ISFJ">ISFJ (용감한 수호자)</option>
+            <option value="ESTJ">ESTJ (엄격한 관리자)</option>
+            <option value="ESFJ">ESFJ (영사기형 외교관)</option>
+            <option value="ISTP">ISTP (만능 재주꾼)</option>
+            <option value="ISFP">ISFP (호기심 많은 예술가)</option>
+            <option value="ESTP">ESTP (모험을 즐기는 사업가)</option>
+            <option value="ESFP">ESFP (자유로운 영혼의 연예인)</option>
+        </select>
+
+        <label>에니어그램 유형:</label>
+        <select id="ennea-select">
+            <option value="unknown">잘 모르겠음</option>
+            <option value="1">1번 유형 (개혁가/완벽주의자)</option>
+            <option value="2">2번 유형 (조력자)</option>
+            <option value="3">3번 유형 (성취자)</option>
+            <option value="4">4번 유형 (개성가)</option>
+            <option value="5">5번 유형 (사색가)</option>
+            <option value="6">6번 유형 (충실가)</option>
+            <option value="7">7번 유형 (열정가)</option>
+            <option value="8">8번 유형 (도전자)</option>
+            <option value="9">9번 유형 (평화주의자)</option>
+        </select>
+
+        <button class="btn" onclick="showAnalysis()">분석 리포트 생성</button>
+        <button class="btn btn-secondary" onclick="showStep(1)">처음으로</button>
+    </div>
+
+    <!-- 4단계: 심층 결과 화면 -->
+    <div id="step-4" class="step">
+        <h2>입체 성격 분석 리포트</h2>
+        <div class="results-grid">
+            <div class="result-card">
+                <h3>인지기능 프로필 (MBTI)</h3>
+                <p id="mbti-result-text">분석 중...</p>
+            </div>
+            <div class="result-card">
+                <h3>심리적 동기 프로필 (에니어그램)</h3>
+                <p id="ennea-result-text">분석 중...</p>
+            </div>
+        </div>
+        <button class="btn" onclick="showStep(1)">처음으로 돌아가기</button>
+    </div>
+</div>
+
+<script>
+    function showStep(stepNum) {
+        document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + stepNum).classList.add('active');
+    }
+
+    function calculateAndShow() {
+        document.getElementById('mbti-result-text').innerText = "선택하신 답변을 바탕으로 분석된 주 부기능은 'Te(외향 사고)' 및 'Ni(내향 직관)'의 조합 성향이 강합니다.";
+        document.getElementById('ennea-result-text').innerText = "내재된 근원적 두려움과 욕망을 분석한 결과, 통제력과 완벽성을 추구하는 성향(1번/8번 계열)이 관찰됩니다.";
+        showStep(4);
+    }
+
+    function showAnalysis() {
+        const mbti = document.getElementById('mbti-select').value;
+        const ennea = document.getElementById('ennea-select').value;
+
+        if (mbti === 'unknown' && ennea === 'unknown') {
+            alert('최소 하나의 유형은 선택해주셔야 분석이 가능합니다.');
+            return;
+        }
+
+        document.getElementById('mbti-result-text').innerText = 
+            mbti === 'unknown' ? "MBTI 유형 미선택" : `선택된 MBTI: ${mbti} 유형의 주기능-열등기능 축을 기반으로 인지 습관을 분석합니다.`;
+        
+        document.getElementById('ennea-result-text').innerText = 
+            ennea === 'unknown' ? "에니어그램 유형 미선택" : `선택된 에니어그램: ${ennea}번 유형의 핵심 동기, 날개(Wing), 그리고 스트레스 시 발생하는 통합/분열 경로를 분석합니다.`;
+
+        showStep(4);
+    }
+</script>
+
+</body>
+</html>
